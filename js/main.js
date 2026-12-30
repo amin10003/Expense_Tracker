@@ -1,3 +1,4 @@
+import Expense from "./class/expense.js";
 import display_expenses from "./display.js";
 let expenses = JSON.parse(localStorage.getItem("values")) || [];
 display_expenses();
@@ -14,8 +15,9 @@ form.addEventListener("submit", (e) => {
     document.getElementById("expense_amount").value.trim(),
   );
   const cate_input = document.getElementById("category_seelction").value.trim();
-  const values = [description_input, amount_input, cate_input];
-  expenses.push(values);
+    //   const values = [description_input, amount_input, cate_input];
+    const newExpense = new Expense(description_input, amount_input,cate_input)
+  expenses.push(newExpense);
   localStorage.setItem("values", JSON.stringify(expenses));
 
   console.log(expenses);
