@@ -1,7 +1,18 @@
 import Expense from "./class/expense.js";
 import display_expenses from "./display.js";
+import Expense_tracker from "./class/expenseTracker.js";
+
+const tracker = new Expense_tracker();
+
 let expenses = JSON.parse(localStorage.getItem("values")) || [];
-display_expenses();
+tracker.expenses = [...expenses];
+display_expenses(tracker);
+
+const category_filter = document.getElementById("category_seelction_filter");
+category_filter.addEventListener('change', () => {
+    const cate = category_filter.value
+    display_expenses(tracker.filterExpense(cate))
+})
 
 const form = document.getElementById("expense_form");
 // console.log(form)
@@ -15,11 +26,14 @@ form.addEventListener("submit", (e) => {
     document.getElementById("expense_amount").value.trim(),
   );
   const cate_input = document.getElementById("category_seelction").value.trim();
-    //   const values = [description_input, amount_input, cate_input];
-    const newExpense = new Expense(description_input, amount_input,cate_input)
+  //   const values = [description_input, amount_input, cate_input];
+  const newExpense = new Expense(description_input, amount_input, cate_input);
   expenses.push(newExpense);
+  tracker.addExpense(newExpense);
   localStorage.setItem("values", JSON.stringify(expenses));
 
   console.log(expenses);
-  display_expenses();
+  display_expenses(tracker);
+
+  console.log(tracker.totalExpense());
 });
