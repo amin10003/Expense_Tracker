@@ -1,14 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Expense Tracker</title>
     <script type="module" src="/js/main.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body>
-    <h2 class="text-center font-bold">Expense Tracker</h2>
-    <p>Confirming if the project is setup and scripts are working</p>
-</body>
+  </head>
+  <body>
+    <!-- Overall container -->
+    <div
+      id="main_container"
+      class="flex flex-col items-center justify-center p-8 bg-gray-300 min-h-screen w-full"
+    >
+      <!-- sub contanier -->
+      <div
+        id="sub_main_container"
+        class="bg-gray-200 border-2 flex flex-col items-center gap-4 px-2 py-4 shadow-lg shadow-[#000] rounded-md w-[500px] mx-w-lg"
+      >
+        <h2 class="text-3xl font-bold text-center">Expense Tracker</h2>
+        <!-- Form container -->
+        <form id="expense_form">
+          <div>
+            <!-- description -->
+            <label for="expense_description">Expense Description</label>
+            <br />
+            <input
+              type="text"
+              id="expense_description"
+              name="expense_description"
+              placeholder="Description"
+              maxlength="150"
+              minlength="2"
+              required
+              class="outline-none focus:outline-blue-500 rounded-md px-2 my-2 w-full"
+            />
+          </div>
+          <!-- Amount -->
+          <div>
+            <label for="expense_description">Expense Amount</label>
+            <br />
+            <input
+              type="number"
+              id="expense_amount"
+              name="expense_description"
+              placeholder="Amount"
+              max="10000"
+              min="0"
+              required
+              class="outline-none focus:outline-blue-500 rounded-md px-2 my-2 w-full"
+            />
+          </div>
+          <!-- category -->
+          <div>
+            <label for="category_seelction">Select Category</label>
+            <br />
+            <select
+              name="category_seelction"
+              id="category_seelction"
+              class="outline-none focus:outline-blue-500 rounded-md px-2 my-2 w-full"
+            >
+              <option value="">-- Select --</option>
+              <option value="transport">Transport</option>
+              <option value="School_fee">Shool Fees</option>
+              <option value="Domestic_consumption">Domestic Consumption</option>
+              <option value="health">Health</option>
+              <option value="savings">Savings</option>
+            </select>
+          </div>
+          <!-- Submit Btn -->
+          <button
+            class="bg-blue-500 w-full my-2 rounded-lg hover:bg-blue-600 text-white px-4 py-2 shadow-md shadow-[#000]"
+            type="submit"
+          >
+            Add Expense
+          </button>
+        </form>
+      </div>
+    </div>
+  </body>
 </html>
