@@ -47,3 +47,23 @@ form.addEventListener("submit", (e) => {
 
   // console.log(tracker.totalExpense());
 });
+
+//Remove expense method implementation
+
+const display_ul = document.getElementById("display_expenses");
+
+display_ul.addEventListener("click", (e) => {
+  if (e.target.classList.contains("delete-btn")) {
+    const index = Number(e.target.dataset.index);
+
+    const expense = tracker.expenses[index];
+
+    tracker.removeExpense(expense);
+
+    localStorage.setItem("values", JSON.stringify(tracker.expenses));
+
+    updateDisplay(tracker);
+
+    totalElement.textContent = tracker.totalExpense();
+  }
+});
