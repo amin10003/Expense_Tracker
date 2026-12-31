@@ -17,11 +17,10 @@ class Expense_tracker {
     });
   }
   totalExpense() {
-    this.expenses.reduce((initial, expense) => {
-        return initial + expense.amount
+    return this.expenses.reduce((initial, expense) => {
+      return initial + expense.amount;
     }, 0);
   }
 }
 
-
-export default Expense_tracker
+export default Expense_tracker;

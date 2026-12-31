@@ -1,6 +1,7 @@
 import Expense from "./class/expense.js";
 import display_expenses from "./display.js";
 import Expense_tracker from "./class/expenseTracker.js";
+import updateDisplay from "./updateDisplay.js";
 
 const tracker = new Expense_tracker();
 
@@ -8,18 +9,17 @@ let expenses = JSON.parse(localStorage.getItem("values")) || [];
 tracker.expenses = [...expenses];
 display_expenses(tracker.expenses);
 
+// console.log("Expenses:", tracker.expenses);
+// console.log("Calculated total:", tracker.totalExpense());
+
 const category_filter = document.getElementById("category_seelction_filter");
 
-function updateDisplay() {
-  const category = category_filter.value;
+category_filter.addEventListener("change", () => {
+  updateDisplay(tracker);
+});
 
-  if (category === "") {
-    display_expenses(tracker.expenses);
-  } else {
-    display_expenses(tracker.filterExpense(category));
-  }
-}
-category_filter.addEventListener("change", updateDisplay);
+const totalElement = document.getElementById("totalExpenses");
+totalElement.textContent = tracker.totalExpense();
 
 const form = document.getElementById("expense_form");
 // console.log(form)
@@ -39,9 +39,10 @@ form.addEventListener("submit", (e) => {
   tracker.addExpense(newExpense);
   localStorage.setItem("values", JSON.stringify(tracker.expenses));
 
-  updateDisplay();
+  updateDisplay(tracker);
+  totalElement.textContent = tracker.totalExpense();
 
-  form.reset()
+  form.reset();
   // console.log(expenses);
 
   // console.log(tracker.totalExpense());
