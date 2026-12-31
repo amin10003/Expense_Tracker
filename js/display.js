@@ -1,13 +1,9 @@
-function display_expenses() {
-  const getValues = localStorage.getItem("values");
-    const convertGetValues = JSON.parse(getValues) || []
-        ;
-    
+function display_expenses(expenses) {
   const display_ul = document.getElementById("display_expenses");
-    // console.log(convertGetValues)
-    
-    display_ul.innerHTML = ""
-  convertGetValues.forEach((value) => {
+  // console.log(convertGetValues)
+ 
+  display_ul.innerHTML = "";
+  expenses.forEach((value) => {
     const description = value.description;
     const amount = value.amount;
     const category = value.category;
